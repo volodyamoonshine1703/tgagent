@@ -381,8 +381,8 @@ async def _route_prompt(update: Update, context: ContextTypes.DEFAULT_TYPE, prom
         context.user_data["pending_route"] = pending
         text = ranking_text(classification, ranked)
         if execute and ranked:
-            await status.edit_text(text + "\n\nЗапускаю №1…", parse_mode=ParseMode.HTML)
-            await execute_candidate(update, context, 0, status)
+            # Show model selection keyboard instead of auto-running first model
+            await status.edit_text(text + "\n\nВыберите модель для запуска:", parse_mode=ParseMode.HTML, reply_markup=model_keyboard(ranked))
         else:
             await status.edit_text(text, parse_mode=ParseMode.HTML, reply_markup=model_keyboard(ranked))
     except Exception as exc:
@@ -444,7 +444,7 @@ async def callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
         if not pending:
             await q.edit_message_text("Результат маршрутизации устарел.")
             return
-        idx = 0 if data == "model:auto" else int(data.split(":", 1)[1])
+        idx = int(data.split(":", 1)[1])
         await q.edit_message_text("Запускаю выбранную модель…")
         await execute_candidate(update, context, idx, q.message)
     elif data.startswith("set:"):
@@ -637,7 +637,17 @@ async def execute_candidate(update: Update, context: ContextTypes.DEFAULT_TYPE, 
             "actual_cost_rub": final_usage.get("cost_rub"),
         })
     except AiTunnelError as exc:
-        await edit_message.edit_text(f"Ошибка AiTunnel: {exc}")
+        error_text = str(exc)
+        # Если модель недоступна, предлагаем выбрать другую
+        if "не найдена" in error_text.lower() or "not found" in error_text.lower() or "400" in error_text:
+            await edit_message.edit_text(
+                f"⚠️ Модель {candidate.model_id} недоступна.\n\n"
+                f"Ошибка: {exc}\n\n"
+                f"Выберите другую модель:",
+                reply_markup=model_keyboard(pending.ranking["ranked"])
+            )
+        else:
+            await edit_message.edit_text(f"Ошибка AiTunnel: {exc}")
     except Exception as exc:
         log.exception("execution failed")
         await edit_message.edit_text(f"Ошибка выполнения: {exc}")

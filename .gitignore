@@ -1,0 +1,73 @@
+```
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+.venv.bak/
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+.DS_Store
+Thumbs.db
+
+# Database
+*.sqlite
+*.sqlite3
+.dynamodb/
+
+# Environment variables
+.env
+.env.local
+.env.*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.tmp
+
+# Dependencies
+node_modules/
+.mypy_cache/
+.pytest_cache/
+.hypothesis/
+.eggs/
+eggs/
+parts/
+develop-eggs/
+downloads/
+src/
+var/
+bin/
+lib/
+lib64/
+include/
+share/
+build/
+dist/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Coverage
+coverage/
+htmlcov/
+cover/
+
+# OS
+.DS_Store
+Thumbs.db
+```
