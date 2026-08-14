@@ -13,7 +13,7 @@ def model_keyboard(ranked):
     rows = []
     for i, c in enumerate(ranked):
         rows.append([InlineKeyboardButton(f"{i+1}. {c.model_id[:32]}", callback_data=f"model:{i}")])
-    rows.append([InlineKeyboardButton("♻️ Авто: первый", callback_data="model:auto")])
+    rows.append([InlineKeyboardButton("♻️ Авто: запустить №1", callback_data="model:0")])
     return InlineKeyboardMarkup(rows)
 
 

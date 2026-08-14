@@ -185,7 +185,7 @@ class Database:
     def add_request_sync(self, data: dict[str, Any]) -> int:
         fields = ["user_id","chat_id","model","category","predicted_input_tokens","predicted_output_tokens",
                   "actual_input_tokens","actual_output_tokens","estimated_cost_rub","actual_cost_rub","batch"]
-        vals = [data.get(f) for f in fields]
+        vals = [data.get(f, 0 if f == "batch" else None) for f in fields]
         with closing(self._connect()) as conn:
             cur = conn.execute("INSERT INTO requests("+",".join(fields)+",created_at) VALUES("+",".join(["?"]*len(fields)) + ",?)", vals + [utcnow()])
             conn.commit()
